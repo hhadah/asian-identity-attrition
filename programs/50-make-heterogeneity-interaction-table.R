@@ -12,7 +12,7 @@
 #
 #   Asian ~ bias_dm * Female + bias_dm * Z1 + bias_dm * Z2
 #           + frac_asian + quartic age | region x year,
-#   weights = CPS person weight, SEs clustered by state,
+#   weights = CPS sample weight, SEs clustered by state,
 #
 # where (Z1, Z2) = (mother college, father college) for children and
 # (own college, above-median family income) for adults. The pooled adult
@@ -179,7 +179,7 @@ fit_one <- function(spec) {
     estimator = "OLS linear probability model",
     outcome = "Self-reported Asian identity (0/1)",
     fixed_effects = "region x year",
-    weighting = "CPS person weight",
+    weighting = "CPS sample weight",
     inference = "cluster-robust SE, state"
   )
 }
@@ -231,7 +231,7 @@ fit_pooled <- function(spec) {
     estimator = "OLS linear probability model",
     outcome = "Self-reported Asian identity (0/1)",
     fixed_effects = "region x year",
-    weighting = "CPS person weight",
+    weighting = "CPS sample weight",
     inference = "cluster-robust SE, state"
   )
 }
@@ -275,28 +275,27 @@ panel_block <- function(panel_id) {
 }
 
 notes <- paste(
-  "Each row is a separate weighted linear probability model,",
+  "Each row reports the interaction coefficients $\\delta_k$ from a separate",
+  "weighted linear probability model,",
   "$A_{ist} = \\beta_1 Bias_{st} + \\sum_k \\delta_k (Bias_{st} \\times Z_{ist}^k)",
-  "+ \\sum_k \\theta_k Z_{ist}^k + \\mathbf{X}_{ist}\\pi + \\gamma_{rt} + \\varepsilon_{ist}$,",
-  "where $A_{ist}$ is self-reported Asian identity, $Bias_{st}$ is the",
-  "demeaned state-level anti-Asian bias index in index units,",
-  "and the table reports the interaction coefficients $\\delta_k$.",
-  "In Panels A and C, $Z$ is female, mother college graduate, and father",
-  "college graduate; in Panel B, $Z$ is female, own college degree",
-  "(16 or more years of schooling), and family income above the median of",
-  "the full adult file. All models include region $\\times$ year fixed effects and",
-  "controls for a quartic in age and the state Asian population share, and",
-  "are weighted by CPS person weights. Panel A uses children ages 17 and",
-  "younger living with both parents, with one parent born in an Asian",
-  "country and the other born outside Asia (labelled White, following the",
-  "paper's convention; about 86 percent of these parents are US-born); Panel B uses adults ages 18",
-  "and older with the same parental configuration, restricted to March (ASEC)",
-  "respondents because family income is observed only for them; Panel C uses native-born",
-  "children with native-born parents and one, two, or three grandparents",
-  "born in an Asian country. The pooled rows do not include group indicators,",
-  "matching the specifications previously plotted. Standard errors clustered",
-  "at the state level in parentheses. $^{*}p<0.1$, $^{**}p<0.05$,",
-  "$^{***}p<0.01$. Data source is the 2004--2021 Current Population Survey.")
+  "+ \\sum_k \\theta_k Z_{ist}^k + \\mathbf{X}_{ist}\\pi + \\gamma_{rt} + \\varepsilon_{ist}$.",
+  "Here, $A_{ist}$ is reported Asian identity and $Bias_{st}$ is the demeaned",
+  "state-level anti-Asian bias index, measured in index units. In Panels A and C,",
+  "$Z$ contains indicators for female, mother college graduate, and father college graduate.",
+  "In Panel B, $Z$ contains indicators for female, own college graduation",
+  "(16 or more years of schooling), and family income above the median of the full adult file.",
+  "All models include region $\\times$ year fixed effects, a quartic in age,",
+  "and the state Asian population share, and use CPS sample weights.",
+  "Panel A includes children ages 17 and younger living with both parents,",
+  "with one parent born in an Asian country and the other born outside Asia.",
+  "The latter parent is labelled White under the paper's convention; about 86 percent are US-born.",
+  "Panel B includes adults ages 19 and older with the same parental configuration.",
+  "It is restricted to March (ASEC) respondents because family income is observed only for them.",
+  "Panel C includes native-born children with native-born parents and one, two,",
+  "or three grandparents born in an Asian country. Pooled models omit group indicators.",
+  "Parentheses show standard errors clustered by state.",
+  "$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.",
+  "Data: 2004--2021 Current Population Survey.")
 
 tex <- c(
   "\\begin{table}[H]",

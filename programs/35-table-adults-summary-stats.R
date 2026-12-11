@@ -35,8 +35,8 @@ sumstat1 <-   tbl_summary(data = CPS_index, by = "Type_Asian",
                             # WW ~ "White Father & White Mother"
                             ),
                           missing = "no") |> 
-  modify_header(stat_1 = "**First** \nN=35,728",
-                stat_2 = "**Second** \nN=12,425") |> 
+  modify_header(stat_1 = "**First** \nN={n}",
+                stat_2 = "**Second** \nN={n}") |> 
   modify_footnote(update = everything() ~ NA)
 
 # summary stat tables of 
@@ -68,7 +68,7 @@ sumstat_all <-   tbl_summary(data = CPS_index,
                                # WW ~ "White Father & White Mother"
                                ),
                              missing = "no") |> 
-  modify_header(stat_0 = "**All Sample** \nN = 48,153") |> 
+  modify_header(stat_0 = "**All Sample** \nN = {N}") |> 
   modify_footnote(update = everything() ~ NA)
 
 sumstat <- tbl_merge(tbls = list(sumstat_all, sumstat1),
@@ -85,7 +85,7 @@ sumstat_all %>%
                  linesep = "",
                  escape = T,
                  caption = "Current Population Survey (CPS) Summary Statistics \\label{tab:sumstat-adults}") %>% 
-  footnote(number = c("The samples include people of Asian ancestry ages 18 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
+  footnote(number = c("The samples include people of Asian ancestry ages 19 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
                       "Data source is the 2004-2021 Current Population Survey."),
            footnote_as_chunk = F, title_format = c("italic"),
            escape = F, threeparttable = T
@@ -97,7 +97,7 @@ sumstat_all %>%
                  linesep = "",
                  escape = T,
                  ccaption = "Current Population Survey (CPS) Summary Statistics \\label{tab:sumstat-adults}") %>% 
-  footnote(number = c("The samples include people of Asian ancestry ages 18 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
+  footnote(number = c("The samples include people of Asian ancestry ages 19 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
                       "Data source is the 2004-2021 Current Population Survey."),
            footnote_as_chunk = F, title_format = c("italic"),
            escape = F, threeparttable = T
@@ -112,7 +112,7 @@ sumstat %>%
                  linesep = "",
                  escape = T,
                  caption = "Current Population Survey (CPS) Summary Statistics \\label{tab:sumstat-adults}") %>% 
-  footnote(number = c("The samples include people of Asian ancestry ages 18 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
+  footnote(number = c("The samples include people of Asian ancestry ages 19 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
                       "Data source is the 2004-2021 Current Population Survey."),
            footnote_as_chunk = F, title_format = c("italic"),
            escape = F, threeparttable = T
@@ -125,7 +125,7 @@ sumstat %>%
                  linesep = "",
                  escape = F,
                  caption = "Current Population Survey (CPS) Summary Statistics \\label{tab:sumstat-adults}") %>% 
-  footnote(number = c("The samples include people of Asian ancestry ages 18 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
+  footnote(number = c("The samples include people of Asian ancestry ages 19 and above. First-generation Asian immigrants were born in a Asian country. Native-born second-generation Asian immigrants have at least one parent born in a Asian country. ",
                       "Data source is the 2004-2021 Current Population Survey."),
            footnote_as_chunk = F, title_format = c("italic"),
            escape = F, threeparttable = T

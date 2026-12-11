@@ -16,3 +16,25 @@ data/
 
 # referee and editor correspondence stays local (public repo)
 submissions/*/ref-reports/
+
+# internal revision notes and to-do list stay local (public repo)
+submissions/word-final-revision-checklist.md
+submissions/*/JPAM_full_document_review_*.md
+submissions/*/JPAM_review_issues_and_responses_*
+submissions/*/JPAM_replacement_guide_own_wording.md
+submissions/*_final_tracked.docx
+
+# LaTeX build files and Python caches
+*.aux
+*.log
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+__pycache__/
+.DS_Store

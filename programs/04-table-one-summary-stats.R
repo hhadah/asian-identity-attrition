@@ -37,9 +37,9 @@ sumstat1 <-   tbl_summary(data = CPS_index, by = "Type_Asian",
                             # WW ~ "White Father & White Mother"
                             ),
                           missing = "no") |> 
-  modify_header(stat_1 = "**First** \nN=40,033",
-                stat_2 = "**Second** \nN=199,294",
-                stat_3 = "**Third** \nN=79,077") |> 
+  modify_header(stat_1 = "**First** \nN={n}",
+                stat_2 = "**Second** \nN={n}",
+                stat_3 = "**Third** \nN={n}") |> 
   modify_footnote(update = everything() ~ NA)
 
 # summary stat tables of 
@@ -73,7 +73,7 @@ sumstat_all <-   tbl_summary(data = CPS_index,
                                # WW ~ "White Father & White Mother"
                                ),
                              missing = "no") |> 
-  modify_header(stat_0 = "**All Sample** \nN = 318,404") |> 
+  modify_header(stat_0 = "**All Sample** \nN = {N}") |>
   modify_footnote(update = everything() ~ NA)
 
 sumstat <- tbl_merge(tbls = list(sumstat_all, sumstat1),

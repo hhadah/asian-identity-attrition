@@ -28,7 +28,7 @@ ggplot(CPS_IAT |> filter(year>=2015), aes(value, MeanAsian, frame = year)) +
   ) +
   labs(#title = "Scatter Plot of Percent Asian in a State on Bias: Year \u2265 2015",
        x = "Bias",
-       y = "Percent Asian") +
+       y = "Proportion Asian") +
   theme_customs()# +
   # transition_time(year) +
   # ease_aes('linear')
@@ -49,7 +49,7 @@ ggplot(CPS_IAT |> filter(year<2015), aes(value, MeanAsian, frame = year)) +
   ) +
   labs(#title = "Scatter Plot of Percent Asian in a State on Bias: Year \u003c 2015",
        x = "Bias",
-       y = "Percent cAsian") +
+       y = "Proportion Asian") +
   theme_customs()# +
 # transition_time(year) +
 # ease_aes('linear')

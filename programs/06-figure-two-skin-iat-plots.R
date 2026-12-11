@@ -53,8 +53,9 @@ filtered_data <- CPS_mean_state %>%
 # Get the minimum and maximum values for the x and y axes
 min_year <- min(filtered_data$Join_year, na.rm = TRUE)
 max_year <- 2021
-min_y <- round(min(filtered_data$MeanIndex, na.rm = TRUE), 2)
-max_y <- round(max(filtered_data$MeanIndex, na.rm = TRUE), 2)
+# Round limits outward so no observation falls outside the axis (e.g., Vermont 2020).
+min_y <- floor(min(filtered_data$MeanIndex, na.rm = TRUE) * 100) / 100
+max_y <- ceiling(max(filtered_data$MeanIndex, na.rm = TRUE) * 100) / 100
 
 # Plot the data
 p5 <- ggplot(filtered_data) +

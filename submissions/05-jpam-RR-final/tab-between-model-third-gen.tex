@@ -4,10 +4,10 @@
 \begin{ThreePartTable}
 \begin{TableNotes}
 \small
-\item[1] \footnotesize{Cells subtract the second model's median AME from the first model's, using equation (\ref{eq:multinomial_logit}). Bias AMEs are per index unit; binary AMEs are 0-to-1 probability differences.}
-\item[2] \footnotesize{Parentheses report approximate standard errors: each model's 95\% bootstrap percentile-interval width divided by $2\times1.96$, then combined in quadrature across the two models assuming independent samples. Stars use two-sided normal $z$-tests.}
-\item[3] \footnotesize{Models use 1{,}000 individual bootstrap resamples within region $\times$ year, region $\times$ year fixed effects, quartic age, local Asian population share, and CPS person weights. Inference does not account for within-state dependence.}
-\item[4] \footnotesize{GP denotes Asian-born grandparents. Third-generation individuals are native-born with at least one Asian-born grandparent.}
+\item[1] \footnotesize{Each cell gives the difference between two models' median average marginal effects (AMEs), subtracting the second group named in the panel from the first. Models follow equation (\ref{eq:multinomial_logit}). Bias AMEs are average slopes per index unit. For binary covariates, AMEs are average probability changes when the indicator switches from 0 to 1, holding each observation's other covariates at their observed values.}
+\item[2] \footnotesize{Approximate standard errors are in parentheses. For each model, I divide the width of its 95\% bootstrap percentile interval by $2\times1.96$. The standard error of the difference is the square root of the sum of the two squared model standard errors, assuming independent samples. Stars indicate two-sided normal $z$-tests.}
+\item[3] \footnotesize{I draw 1{,}000 bootstrap samples of individuals with replacement within region $\times$ year cells. Models include region $\times$ year fixed effects, a quartic in age, and the local Asian population share, and use CPS sample weights. Inference does not account for dependence among individuals in the same state.}
+\item[4] \footnotesize{GP denotes Asian-born grandparents. Third-generation children are native-born, have native-born parents, and have at least one Asian-born grandparent.}
 \end{TableNotes}
 \begin{longtable}{lccc}
 \caption{Between-Model Tests of Average Marginal Effects: Third-Generation by Asian Grandparent Count \label{tab:between-model-third}}\\

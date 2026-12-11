@@ -49,7 +49,7 @@ VAR_LABELS <- c(
   Female = "Female",
   EducYears = "Years of Education",
   frac_asian = "Fraction Asian in County",
-  lnftotval = "Log Household Income"
+  lnftotval = "Family Income (inverse hyperbolic sine)"
 )
 
 OUTCOME_LABELS <- c(
@@ -309,7 +309,7 @@ plot_me_boot <- function(me_summ, gen_label, me_diff = NULL){
     ) +
     geom_vline(xintercept = 0, linetype = "dashed", color = "gray40") +
     scale_color_manual(values = OUTCOME_COLS, name = "Identity Choice") +
-    labs(y = NULL, x = "Average marginal effect (per unit of variable)", title = gen_label) +
+    labs(y = NULL, x = "Average marginal effect (per unit of variable)") +  # no in-image title; the LaTeX subcaption labels the panel
     theme_customs() +
     theme(legend.position = "bottom")
 
@@ -457,7 +457,9 @@ render_bootstrap_plots <- function(label_slug, label_pretty){
       warning("No ME results to plot after filtering for: ", label_pretty)
     } else {
       # Compute pairwise Wald tests from ME summary stats
-      me_diff <- compute_pairwise_me_tests(me_tbl)
+      # Within-outcome pairwise brackets removed (Dec 2026): the tests ignored the
+      # covariance among outcome AMEs from the same model, which sum to zero.
+      me_diff <- NULL
       if (!is.null(me_diff) && nrow(me_diff) > 0) {
         message(sprintf("  Pairwise ME tests for %s:", label_pretty))
         for (r in seq_len(nrow(me_diff))) {

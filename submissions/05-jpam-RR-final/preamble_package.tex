@@ -47,6 +47,14 @@
 \usepackage{pdflscape}
 \usepackage[section]{placeins} % prevents floats from crossing section boundaries
 
+% Single-space every table (body and notes), regardless of the surrounding
+% \doublespacing. setspace only resets true floats, so [H] tables and
+% longtables would otherwise inherit the manuscript's double spacing.
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\def\baselinestretch{1}\selectfont}
+\AtBeginEnvironment{longtable}{\def\baselinestretch{1}\selectfont}
+\AtBeginEnvironment{ThreePartTable}{\def\baselinestretch{1}\selectfont}
+
 % Redefine the footnoterule command
 \usepackage[hang,flushmargin]{footmisc}
 \renewcommand{\footnoterule}{%
