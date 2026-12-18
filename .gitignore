@@ -38,3 +38,6 @@ submissions/*_final_tracked.docx
 *.synctex.gz
 __pycache__/
 .DS_Store
+
+# plain-text export for language check stays local
+submissions/pangram-text/
